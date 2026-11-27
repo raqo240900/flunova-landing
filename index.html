@@ -136,14 +136,12 @@ margin: 0 0 30px;
 }
 
 .hero-cta { margin: 0 0 24px; }
-.hero-cta .wa-btn { text-align: center; }
 
 @media (max-width: 360px) {
 header.hero { padding-top: 18px; }
 .hero .eyebrow { font-size: 0.9rem; margin-bottom: 12px; }
 .hero h1 { font-size: 1.75rem; }
 .hero .lede { font-size: 0.95rem; margin-bottom: 18px; }
-.hero-cta .wa-btn { font-size: 0.875rem; padding: 13px 14px; }
 }
 
 /* ---------- CHAT MOCKUP (signature element) ---------- */
@@ -383,6 +381,20 @@ box-shadow: 0 10px 24px -10px rgba(45, 91, 246, 0.6);
 .wa-btn:hover { transform: translateY(-2px); background: var(--azul-hover); }
 .wa-btn svg { width: 20px; height: 20px; }
 
+.demo-btn {
+max-width: 100%;
+justify-content: center;
+padding: 18px 30px;
+background: var(--cian);
+color: var(--bg);
+font-size: 1.125rem;
+line-height: 1.3;
+text-align: center;
+box-shadow: 0 8px 24px -8px rgba(56, 198, 244, 0.55);
+}
+.demo-btn:hover { background: #5FD3F7; }
+.demo-btn:focus-visible { outline: 2px solid var(--titulo); outline-offset: 4px; }
+
 .floating-demo {
 position: fixed;
 right: max(16px, env(safe-area-inset-right));
@@ -399,12 +411,15 @@ left: 50%;
 right: auto;
 width: max-content;
 transform: translateX(-50%);
-justify-content: center;
-padding: 13px 18px;
-font-size: 0.875rem;
+padding: 15px 22px;
+font-size: 1rem;
 }
 .floating-demo:hover { transform: translateX(-50%); }
 }
+@media (max-width: 360px) {
+.demo-btn { font-size: 0.9375rem; padding: 15px 14px; }
+}
+
 .cta-box .wa-btn { background: var(--cian); color: var(--noche); box-shadow: none; }
 .cta-box .wa-btn:hover { background: #5FD3F7; }
 
@@ -435,7 +450,7 @@ margin: 0;
 <h1>Atiende a tus clientes en todo momento con WhatsApp <em>automatizado</em></h1>
 <p class="lede">Con Flunova, tu WhatsApp responde consultas, gestiona pedidos y agenda citas automáticamente. Solo cuando es necesario se deriva a una persona.</p>
 
-<p class="hero-cta"><a class="wa-btn" href="https://wa.me/51920435276?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Flunova%20y%20me%20gustar%C3%ADa%20pedir%20una%20demo%20gratis%20para%20mi%20negocio." target="_blank" rel="noopener">Pide una demo gratis por WhatsApp</a></p>
+<p class="hero-cta"><a class="wa-btn demo-btn" href="https://wa.me/51920435276?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Flunova%20y%20me%20gustar%C3%ADa%20pedir%20una%20demo%20gratis%20para%20mi%20negocio." target="_blank" rel="noopener">Pide una demo gratis por WhatsApp</a></p>
 
 <div class="phone" role="img" aria-label="Ejemplo de conversación de WhatsApp con el asistente respondiendo automáticamente">
 <div class="phone-head">
