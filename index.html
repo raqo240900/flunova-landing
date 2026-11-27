@@ -382,6 +382,29 @@ box-shadow: 0 10px 24px -10px rgba(45, 91, 246, 0.6);
 }
 .wa-btn:hover { transform: translateY(-2px); background: var(--azul-hover); }
 .wa-btn svg { width: 20px; height: 20px; }
+
+.floating-demo {
+position: fixed;
+right: max(16px, env(safe-area-inset-right));
+bottom: calc(16px + env(safe-area-inset-bottom));
+z-index: 10;
+max-width: calc(100% - 32px);
+text-align: center;
+}
+.floating-demo[hidden] { display: none; }
+
+@media (max-width: 640px) {
+.floating-demo {
+left: 50%;
+right: auto;
+width: max-content;
+transform: translateX(-50%);
+justify-content: center;
+padding: 13px 18px;
+font-size: 0.875rem;
+}
+.floating-demo:hover { transform: translateX(-50%); }
+}
 .cta-box .wa-btn { background: var(--cian); color: var(--noche); box-shadow: none; }
 .cta-box .wa-btn:hover { background: #5FD3F7; }
 
@@ -520,6 +543,24 @@ Escríbeme por WhatsApp
 </footer>
 
 <script>
+// Muestra el acceso a la demo entre el botón inicial y el botón del cierre.
+if ('IntersectionObserver' in window) {
+  const heroDemo = document.querySelector('.hero-cta .wa-btn');
+  const closingDemo = document.querySelector('.cta-box .wa-btn');
+  const floatingDemo = heroDemo.cloneNode(true);
+  floatingDemo.classList.add('floating-demo');
+  floatingDemo.hidden = true;
+  document.querySelector('.hero').after(floatingDemo);
+
+  const demoObserver = new IntersectionObserver(() => {
+    const passedHero = heroDemo.getBoundingClientRect().bottom <= 0;
+    const beforeClosing = closingDemo.getBoundingClientRect().top > window.innerHeight;
+    floatingDemo.hidden = !(passedHero && beforeClosing);
+  });
+  demoObserver.observe(heroDemo);
+  demoObserver.observe(closingDemo);
+}
+
 // Reinicia la animación de la conversación en loop, para quien se quede mirando la página
 const bubbles = document.querySelectorAll('.bubble:not(.b1)');
 const typing = document.querySelector('.typing');
