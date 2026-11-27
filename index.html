@@ -265,7 +265,13 @@ padding: 16px 14px;
 box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04);
 }
 .rubro-emoji { font-size: 1.7rem; display: block; margin-bottom: 8px; line-height: 1; }
-.rubro-label { font-weight: 600; font-size: 0.92rem; color: var(--titulo); }
+.rubro-label { margin: 0; font-weight: 600; font-size: 0.92rem; color: var(--titulo); }
+
+.rubro-desc { margin: 6px 0 0; color: var(--texto); font-size: 0.875rem; line-height: 1.45; }
+
+@media (max-width: 360px) {
+.rubros { grid-template-columns: 1fr; }
+}
 
 /* cómo funciona */
 .pasos { display: flex; flex-direction: column; gap: 0; }
@@ -472,14 +478,28 @@ margin: 0;
 
 <section class="wrap">
 <p class="kicker">¿Es para tu negocio?</p>
-<h2>Si tu negocio depende de WhatsApp para atender o vender, Flunova es para ti.</h2>
+<h2>Si tus clientes te escriben por WhatsApp para consultar, pedir o reservar, Flunova puede ayudarte.</h2>
 <div class="rubros">
-<div class="rubro"><span class="rubro-emoji">🦷</span><span class="rubro-label">Clínicas dentales</span></div>
-<div class="rubro"><span class="rubro-emoji">🐶</span><span class="rubro-label">Veterinarias</span></div>
-<div class="rubro"><span class="rubro-emoji">💇</span><span class="rubro-label">Peluquerías y salones</span></div>
-<div class="rubro"><span class="rubro-emoji">🛒</span><span class="rubro-label">Bodegas y tiendas</span></div>
-<div class="rubro"><span class="rubro-emoji">🍗</span><span class="rubro-label">Restaurantes y pollerías</span></div>
-<div class="rubro"><span class="rubro-emoji">➕</span><span class="rubro-label">Y demás negocios</span></div>
+<div class="rubro">
+<span class="rubro-emoji" aria-hidden="true">🦷 🐶</span>
+<h3 class="rubro-label">Clínicas dentales y veterinarias</h3>
+<p class="rubro-desc">Responde consultas y reserva citas.</p>
+</div>
+<div class="rubro">
+<span class="rubro-emoji" aria-hidden="true">💇</span>
+<h3 class="rubro-label">Peluquerías y salones</h3>
+<p class="rubro-desc">Informa tarifas y ofrece turnos disponibles.</p>
+</div>
+<div class="rubro">
+<span class="rubro-emoji" aria-hidden="true">🛒</span>
+<h3 class="rubro-label">Bodegas y tiendas</h3>
+<p class="rubro-desc">Responde sobre precios y toma pedidos.</p>
+</div>
+<div class="rubro">
+<span class="rubro-emoji" aria-hidden="true">🍗</span>
+<h3 class="rubro-label">Restaurantes y pollerías</h3>
+<p class="rubro-desc">Comparte la carta y toma pedidos por WhatsApp.</p>
+</div>
 </div>
 </section>
 
