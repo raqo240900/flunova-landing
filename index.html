@@ -135,6 +135,17 @@ max-width: 46ch;
 margin: 0 0 30px;
 }
 
+.hero-cta { margin: 0 0 24px; }
+.hero-cta .wa-btn { text-align: center; }
+
+@media (max-width: 360px) {
+header.hero { padding-top: 18px; }
+.hero .eyebrow { font-size: 0.9rem; margin-bottom: 12px; }
+.hero h1 { font-size: 1.75rem; }
+.hero .lede { font-size: 0.95rem; margin-bottom: 18px; }
+.hero-cta .wa-btn { font-size: 0.875rem; padding: 13px 14px; }
+}
+
 /* ---------- CHAT MOCKUP (signature element) ---------- */
 .phone {
 background: linear-gradient(180deg, #17172A 0%, #100F1F 100%);
@@ -192,7 +203,7 @@ border-bottom-right-radius: 4px;
 .bubble b { color: var(--tel-cian); }
 .bubble.out b { color: #D9F4FF; }
 
-.b1 { animation-delay: 0.3s; }
+.bubble.b1 { animation: none; opacity: 1; transform: none; }
 .b2 { animation-delay: 1.5s; }
 .b3 { animation-delay: 2.9s; }
 .b4 { animation-delay: 4.3s; }
@@ -401,6 +412,8 @@ margin: 0;
 <h1>Atiende a tus clientes en todo momento con WhatsApp <em>automatizado</em></h1>
 <p class="lede">Con Flunova, tu WhatsApp responde consultas, gestiona pedidos y agenda citas automáticamente. Solo cuando es necesario se deriva a una persona.</p>
 
+<p class="hero-cta"><a class="wa-btn" href="https://wa.me/51920435276?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Flunova%20y%20me%20gustar%C3%ADa%20pedir%20una%20demo%20gratis%20para%20mi%20negocio." target="_blank" rel="noopener">Pide una demo gratis por WhatsApp</a></p>
+
 <div class="phone" role="img" aria-label="Ejemplo de conversación de WhatsApp con el asistente respondiendo automáticamente">
 <div class="phone-head">
 <div class="phone-avatar">SD</div>
@@ -508,7 +521,7 @@ Escríbeme por WhatsApp
 
 <script>
 // Reinicia la animación de la conversación en loop, para quien se quede mirando la página
-const bubbles = document.querySelectorAll('.bubble');
+const bubbles = document.querySelectorAll('.bubble:not(.b1)');
 const typing = document.querySelector('.typing');
 const LOOP_MS = 6200;
 
