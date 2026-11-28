@@ -253,7 +253,7 @@ color: var(--titulo);
 /* para quién */
 .rubros {
 display: grid;
-grid-template-columns: repeat(2, 1fr);
+grid-template-columns: repeat(3, minmax(0, 1fr));
 gap: 10px;
 margin-bottom: 20px;
 }
@@ -269,7 +269,7 @@ box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04);
 
 .rubro-desc { margin: 6px 0 0; color: var(--texto); font-size: 0.875rem; line-height: 1.45; }
 
-@media (max-width: 360px) {
+@media (max-width: 600px) {
 .rubros { grid-template-columns: 1fr; }
 }
 
@@ -491,14 +491,9 @@ margin: 0;
 <p class="rubro-desc">Informa tarifas y ofrece turnos disponibles.</p>
 </div>
 <div class="rubro">
-<span class="rubro-emoji" aria-hidden="true">🛒</span>
-<h3 class="rubro-label">Bodegas y tiendas</h3>
-<p class="rubro-desc">Responde sobre precios y toma pedidos.</p>
-</div>
-<div class="rubro">
-<span class="rubro-emoji" aria-hidden="true">🍗</span>
-<h3 class="rubro-label">Restaurantes y pollerías</h3>
-<p class="rubro-desc">Comparte la carta y toma pedidos por WhatsApp.</p>
+<span class="rubro-emoji" aria-hidden="true">💐</span>
+<h3 class="rubro-label">Florerías, pastelerías y tiendas especializadas</h3>
+<p class="rubro-desc">Muestra el catálogo y recibe pedidos anticipados por WhatsApp.</p>
 </div>
 </div>
 </section>
