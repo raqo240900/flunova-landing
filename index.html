@@ -340,7 +340,8 @@ padding: 24px;
 .video-slot.has-video .placeholder-text { display: none; }
 .video-slot.has-video video { display: block; }
 .video-slot.has-video { padding: 0; overflow: hidden; background: #0B141A; box-shadow: 0 0 0 1px var(--borde); }
-.video-nota { text-align: center; font-size: 0.8rem; color: var(--suave); margin: 14px 0 0; }
+.video-titulo { margin-bottom: 8px; }
+.video-intro { margin: 0 0 20px; color: var(--suave); line-height: 1.5; }
 .transcripcion { max-width: 320px; margin: 14px auto 0; font-size: 0.85rem; color: var(--texto); }
 .transcripcion summary { cursor: pointer; color: #8FA8FF; font-weight: 500; }
 .transcripcion p { margin: 8px 0 0; line-height: 1.5; }
@@ -546,11 +547,11 @@ Conecta tu cuenta Culqi para que Flunova envíe enlaces de pago a tus clientes y
 
 <section class="wrap">
 <p class="kicker">Míralo en acción</p>
-<h2>45 segundos, con una clínica de ejemplo</h2>
+<h2 class="video-titulo">Así se reserva una cita por WhatsApp</h2>
+<p class="video-intro">Demo de 45 segundos con una clínica ficticia.</p>
 <div class="video-slot has-video" id="videoSlot">
 <video id="demoVideo" src="demo_conversacion.mp4" poster="demo_conversacion_poster.jpg" width="720" height="1280" muted playsinline controls preload="metadata" aria-label="Video de ejemplo: un paciente agenda una cita con el asistente de una clínica ficticia" aria-describedby="demoTexto"></video>
 </div>
-<p class="video-nota">Conversación de ejemplo con una clínica ficticia.</p>
 <details class="transcripcion" id="demoTexto">
 <summary>Leer la conversación del video</summary>
 <p><b>Paciente:</b> Hola, quisiera sacar cita para una limpieza dental.</p>
