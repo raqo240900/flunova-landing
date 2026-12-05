@@ -105,7 +105,8 @@ h1 span { display: block; width: fit-content; white-space: nowrap; }
 .sector-band { background: var(--surface); border-block: 1px solid var(--line); }
 .sector-band h2 { max-width: 22ch; }
 .sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; border-block: 1px solid var(--line); }
-.sectors article { display: grid; grid-template-rows: auto 1fr; gap: 8px; padding: 18px clamp(10px, 2.3vw, 34px); }
+.sectors article { display: grid; grid-template-rows: auto auto 1fr; gap: 8px; padding: 18px clamp(10px, 2.3vw, 34px); }
+.sector-icon { font-size: 1.7rem; line-height: 1.2; }
 .sectors article:first-child { padding-left: 0; }
 .sectors article + article { border-left: 1px solid var(--line); }
 h3 { font-size: clamp(18px, 2vw, 25px); font-weight: 700; line-height: 1.19; letter-spacing: -.035em; }
