@@ -1,0 +1,31 @@
+FLUNOVA · Paleta de flunova.pe
+Códigos HEX en sRGB
+
+Fondos y superficies
+#0D1222  Fondo principal
+#161E38  Tarjetas y bandas de sección
+#1D2852  Estado hover de controles secundarios
+#28324F  Bordes y separadores
+
+Texto
+#F2F5FC  Texto principal
+#B6C0D4  Texto secundario
+#97A3BA  Texto auxiliar
+#A9BEFF  Etiquetas y enlaces destacados
+#FFFFFF  Texto sobre botones azules
+
+Acciones y acentos
+#2D5BF6  Botón de WhatsApp y control seleccionado
+#2449D1  Azul al pasar el cursor
+#6F8DFF  Contorno de botones secundarios
+#38C6F4  Acento cian
+
+Chat
+#F5F4FB  Texto del chat
+#221F36  Burbuja del cliente
+#3548D4  Burbuja del asistente
+
+Degradados
+Marca y titular   115°  #6F8DFF (0 %) → #9C7BFF (55 %) → #D27CF2 (100 %)
+Fondo del chat    180°  #17172A → #100F1F
+Bloque de contacto 145°  #1B2A5E → #3A2175
