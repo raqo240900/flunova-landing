@@ -62,10 +62,11 @@ nav a:hover { color: var(--accent-text); text-decoration: underline; }
 .eyebrow { color: var(--accent-text); font: 700 11px/1.55 var(--mono); text-transform: uppercase; letter-spacing: .1em; }
 .dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: var(--cyan); border-radius: 50%; }
 h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: .96; font-weight: 600; letter-spacing: -.076em; margin-block: 16px 21px; }
-h1 span { display: block; width: fit-content; max-width: 100%; }
-.brand-name, h1 span { color: var(--accent-text); }
+.hero-title-main { display: block; text-wrap: balance; }
+.hero-title-accent { display: block; width: fit-content; max-width: 100%; }
+.brand-name, .hero-title-accent { color: var(--accent-text); }
 @supports (background-clip: text) {
-  .brand-name, h1 span { background: var(--headline-gradient); background-clip: text; color: transparent; }
+  .brand-name, .hero-title-accent { background: var(--headline-gradient); background-clip: text; color: transparent; }
 }
 .intro { color: var(--muted); font-size: clamp(16px, 1.62vw, 21px); line-height: 1.46; max-width: 43ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
@@ -177,7 +178,7 @@ h3 { font-size: clamp(18px, 2vw, 25px); font-weight: 700; line-height: 1.19; let
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media (forced-colors: active) {
-  .brand-name, h1 span { color: CanvasText; background: none; }
+  .brand-name, .hero-title-accent { color: CanvasText; background: none; }
   .example-picker button[aria-pressed="true"] { border: 1px solid ButtonText; }
 }
 
