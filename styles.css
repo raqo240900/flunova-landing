@@ -71,7 +71,7 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: .96; font-weight: 600; le
 .intro { color: var(--muted); font-size: clamp(16px, 1.62vw, 21px); line-height: 1.46; max-width: 43ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .actions .button { min-height: 52px; padding-inline: 18px; font-size: 16px; }
-.hero-note { color: var(--muted); margin-top: 13px; font-size: 13px; }
+.hero-note { color: var(--muted); margin-top: 13px; font-size: 15px; }
 
 .demo-board { padding: clamp(13px, 1.9vw, 26px); min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
 .demo-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; font-weight: 700; }
@@ -92,7 +92,7 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: .96; font-weight: 600; le
 .messages li { max-width: 86%; width: fit-content; padding: 8px 10px; border-radius: 7px; font-size: 14px; line-height: 1.42; overflow-wrap: anywhere; }
 .messages .incoming { background: var(--chat-incoming); border-top-left-radius: 2px; }
 .messages .outgoing { justify-self: end; background: var(--chat-outgoing); color: white; border-top-right-radius: 2px; }
-.demo-board figcaption { min-height: 2.5em; margin-top: 9px; color: var(--muted); font-size: 12px; }
+.demo-board figcaption { min-height: 2.5em; margin-top: 9px; color: var(--muted); font-size: 14px; }
 
 .section { padding-block: clamp(42px, 6vw, 93px); }
 .hero-copy .eyebrow, .sector-band .eyebrow, .video-band .eyebrow,
@@ -105,7 +105,7 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: .96; font-weight: 600; le
 .section-head h2, .contact h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1.01; font-weight: 600; letter-spacing: -.064em; margin-block: 9px 14px; }
 .section-head > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; }
 .sector-band { background: var(--surface); border-block: 1px solid var(--line); }
-.sector-band h2 { max-width: 22ch; }
+.sector-band h2 { max-width: 22ch; font-size: clamp(34px, 4.4vw, 56px); }
 .sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; border-block: 1px solid var(--line); }
 .sectors article { display: grid; grid-template-rows: auto auto 1fr; gap: 8px; padding: 18px clamp(10px, 2.3vw, 34px); }
 .sector-icon { font-size: 1.7rem; line-height: 1.2; }
