@@ -58,12 +58,12 @@ nav a:hover { color: var(--accent-text); text-decoration: underline; }
 .primary:hover { background: var(--blue-hover); }
 .secondary { color: var(--accent-text); border-color: var(--accent-border); }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .93fr); gap: clamp(28px, 5vw, 75px); align-items: center; padding-block: clamp(47px, 6.2vw, 99px); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .93fr); gap: clamp(16px, 2vw, 28px) clamp(28px, 5vw, 75px); align-items: center; padding-block: clamp(47px, 6.2vw, 99px); }
 .eyebrow { color: var(--accent-text); font: 700 11px/1.55 var(--mono); text-transform: uppercase; letter-spacing: .1em; }
 .dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: var(--cyan); border-radius: 50%; }
-h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: .96; font-weight: 600; letter-spacing: -.076em; margin-block: 16px 21px; }
-.hero-title-main { display: block; text-wrap: balance; }
-.hero-title-accent { display: block; width: fit-content; max-width: 100%; }
+.hero-heading { grid-column: 1 / -1; min-width: 0; }
+h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: .96; font-weight: 600; letter-spacing: -.076em; margin-block: 16px 0; }
+.hero-title-main, .hero-title-accent { display: inline; }
 .brand-name, .hero-title-accent { color: var(--accent-text); }
 @supports (background-clip: text) {
   .brand-name, .hero-title-accent { background: var(--headline-gradient); background-clip: text; color: transparent; }
@@ -95,7 +95,7 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: .96; font-weight: 600; le
 .demo-board figcaption { min-height: 2.5em; margin-top: 9px; color: var(--muted); font-size: 14px; }
 
 .section { padding-block: clamp(42px, 6vw, 93px); }
-.hero-copy .eyebrow, .sector-band .eyebrow, .video-band .eyebrow,
+.hero-heading .eyebrow, .sector-band .eyebrow, .video-band .eyebrow,
 .workflow .eyebrow, .features .eyebrow {
   font: 700 clamp(16px, 1.5vw, 20px)/1.35 "DM Sans", system-ui, sans-serif;
   letter-spacing: 0;
@@ -105,7 +105,7 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: .96; font-weight: 600; le
 .section-head h2, .contact h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1.01; font-weight: 600; letter-spacing: -.064em; margin-block: 9px 14px; }
 .section-head > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; }
 .sector-band { background: var(--surface); border-block: 1px solid var(--line); }
-.sector-band h2 { max-width: 22ch; font-size: clamp(34px, 4.4vw, 56px); }
+.sector-band h2 { max-width: none; font-size: clamp(34px, 4.4vw, 56px); }
 .sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; border-block: 1px solid var(--line); }
 .sectors article { display: grid; grid-template-rows: auto auto 1fr; gap: 8px; padding: 18px clamp(10px, 2.3vw, 34px); }
 .sector-icon { font-size: 1.7rem; line-height: 1.2; }
@@ -167,7 +167,7 @@ h3 { font-size: clamp(18px, 2vw, 25px); font-weight: 700; line-height: 1.19; let
   .contact-mascot { width: min(46vw, 160px); grid-row: auto; }
   .contact .primary { grid-column: auto; justify-self: center; }
   .hero { gap: 16px; padding-block: 25px 31px; }
-  h1 { font-size: clamp(32px, 8vw, 46px); margin-block: 9px 12px; }
+  h1 { font-size: clamp(32px, 8vw, 46px); margin-block: 9px 0; }
   .eyebrow { letter-spacing: .085em; }
   .actions { margin-top: 14px; }
   .actions .button { padding-inline: 12px; gap: .4em; font-size: 14px; min-height: 46px; }
