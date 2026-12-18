@@ -131,13 +131,20 @@ h3 { font-size: clamp(18px, 2vw, 25px); font-weight: 700; line-height: 1.19; let
 .feature-list dt { font-weight: 700; }
 .feature-list dt span { display: block; margin-top: 2px; color: var(--accent-text); font-size: 12px; font-weight: 500; }
 
-.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 15px 24px; align-items: center; padding: clamp(20px, 5vw, 53px); color: var(--ink); background: var(--contact-gradient); border-radius: 9px; }
+.contact { display: grid; grid-template-columns: clamp(140px, 17vw, 220px) minmax(0, 1fr) auto; gap: 15px 24px; align-items: center; padding: clamp(20px, 5vw, 53px); color: var(--ink); background: var(--contact-gradient); border-radius: 9px; }
+.contact-mascot { display: block; width: 100%; max-width: 220px; height: auto; object-fit: contain; justify-self: center; }
+.contact-copy { min-width: 0; }
 .contact h2 { color: white; margin: 0 0 9px; }
 .contact p { color: var(--ink); }
 .contact .primary { justify-self: start; }
 .footer { padding-block: 23px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; color: var(--muted); font-size: 16px; }
 .footer strong { color: var(--ink); }
 
+@media (max-width: 1000px) {
+  .contact { grid-template-columns: clamp(110px, 18vw, 180px) minmax(0, 1fr); }
+  .contact-mascot { grid-row: span 2; }
+  .contact .primary { grid-column: 2; }
+}
 @media (max-width: 890px) {
   .shell { width: calc(100% - 52px); }
   .top-inner { display: flex; justify-content: space-between; }
@@ -151,6 +158,9 @@ h3 { font-size: clamp(18px, 2vw, 25px); font-weight: 700; line-height: 1.19; let
   .brand { font-size: 23px; }
   .brand img { width: 36px; height: 36px; }
   .hero, .sectors, .workflow, .features, .video-layout, .contact { grid-template-columns: minmax(0, 1fr); }
+  .contact { text-align: center; }
+  .contact-mascot { width: min(46vw, 160px); grid-row: auto; }
+  .contact .primary { grid-column: auto; justify-self: center; }
   .hero { gap: 16px; padding-block: 25px 31px; }
   h1 { font-size: clamp(32px, 8vw, 46px); margin-block: 9px 12px; }
   .eyebrow { letter-spacing: .085em; }
