@@ -125,6 +125,7 @@ h3 { font-size: clamp(18px, 2vw, 25px); font-weight: 700; line-height: 1.19; let
 .video-band { background: var(--surface); border-block: 1px solid var(--line); }
 .video-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); align-items: start; gap: 27px clamp(20px, 6vw, 90px); }
 .video-layout h2 { max-width: 15ch; }
+.video-layout .demo-warning { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--accent-border); border-radius: 4px; background: var(--page); color: var(--ink); }
 .video-layout video { display: block; width: min(100%, 285px); height: auto; justify-self: center; border-radius: 10px; background: var(--page); }
 .transcript { margin-top: 18px; border-block: 1px solid var(--line); }
 .transcript summary { padding-block: 12px; color: var(--accent-text); font-weight: 700; cursor: pointer; }
