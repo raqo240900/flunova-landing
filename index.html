@@ -8,8 +8,9 @@
   <title>FLUNOVA — Asistente virtual de atención y ventas</title>
   <link rel="canonical" href="https://flunova.pe/">
   <link rel="icon" type="image/svg+xml" href="assets/flunova-icon.svg">
-  <link rel="stylesheet" href="styles.css?v=demo-simulada">
+  <link rel="stylesheet" href="styles.css?v=tienda-1">
   <script src="app.js?v=whatsapp" defer></script>
+  <script src="tienda.js?v=tienda-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -20,6 +21,7 @@
         <a href="#como-funciona">¿Cómo funciona?</a>
         <a href="#negocios">¿Es para tu negocio?</a>
         <a href="#demostracion">Ver demo</a>
+        <a href="#servicios">Servicios y precios</a>
       </nav>
       <a class="button top-cta" href="#contacto">Pedir una demo <span aria-hidden="true">↗</span></a>
     </div>
@@ -77,6 +79,90 @@
         </div>
       </div>
     </section>
+
+    <section class="shell section servicios" id="servicios" aria-labelledby="servicios-title">
+      <div class="section-head">
+        <p class="eyebrow">Servicios y precios</p>
+        <h2 id="servicios-title">Elige cómo quieres que Flunova trabaje para ti</h2>
+        <p>Precios en soles. El IGV (18 %) se suma al precio y el total se muestra en cada servicio. Pagas con tarjeta de forma segura con Culqi.</p>
+      </div>
+      <div class="fichas">
+          <article class="ficha" id="plan-atiende">
+            <img src="assets/servicios/plan-atiende.svg" width="800" height="500" loading="lazy" decoding="async" alt="">
+            <div class="ficha-cuerpo">
+              <h3>Plan Atiende</h3>
+              <p class="ficha-lema">Tu asistente de WhatsApp que atiende a tus clientes a toda hora.</p>
+              <p class="ficha-precio">S/ 250 <span>+ IGV al mes</span></p>
+              <p class="ficha-total">Total con IGV: S/ 295.00 al mes</p>
+              <p>Responde al instante, de día y de noche, las consultas de tus clientes en el WhatsApp de tu negocio. Arma pedidos con tu catálogo o agenda citas con tu horario real, y te pasa los casos que necesitan una persona.</p>
+              <ul><li>2,000 mensajes al mes</li><li>Pedidos y citas validados con tu catálogo y tu agenda</li><li>Tu asistente por WhatsApp para consultar pedidos, citas y pagos</li><li>Recordatorios de citas</li><li>Pagos por transferencia o Yape directo a tu número</li><li>Soporte de Flunova por WhatsApp</li></ul>
+              <p class="ficha-condiciones">Mensaje adicional: S/ 0.20 + IGV. Cobro mensual a tu tarjeta; puedes darlo de baja cuando quieras. Requiere la Implementación. No incluye las tarifas de Meta por conversaciones de WhatsApp.</p>
+              <button type="button" class="button primary" data-comprar="plan-atiende" data-nombre="Plan Atiende">Suscribirme</button>
+            </div>
+          </article>
+          <article class="ficha" id="plan-recupera">
+            <img src="assets/servicios/plan-recupera.svg" width="800" height="500" loading="lazy" decoding="async" alt="">
+            <div class="ficha-cuerpo">
+              <h3>Plan Recupera</h3>
+              <p class="ficha-lema">Todo lo de Atiende, más cobros con Culqi y mensajes que recuperan ventas.</p>
+              <p class="ficha-precio">S/ 500 <span>+ IGV al mes</span></p>
+              <p class="ficha-total">Total con IGV: S/ 590.00 al mes</p>
+              <p>El asistente envía el link de pago de tu cuenta de Culqi y confirma el pago solo. Además, vuelve a escribirles a quienes dejaron un pedido a medias y a los clientes que hace tiempo no compran, si aceptaron recibir mensajes.</p>
+              <ul><li>4,000 mensajes al mes</li><li>Todo lo del plan Atiende</li><li>Pagos con Culqi incluidos</li><li>Recordatorio de pedidos abandonados y reactivación de clientes</li><li>Cobro de señas de citas con Culqi</li></ul>
+              <p class="ficha-condiciones">Mensaje adicional: S/ 0.20 + IGV. Cobro mensual a tu tarjeta; puedes darlo de baja cuando quieras. Requiere la Implementación y una cuenta de Culqi a nombre de tu negocio. No incluye las tarifas de Meta ni las comisiones de Culqi.</p>
+              <button type="button" class="button primary" data-comprar="plan-recupera" data-nombre="Plan Recupera">Suscribirme</button>
+            </div>
+          </article>
+          <article class="ficha" id="implementacion">
+            <img src="assets/servicios/implementacion.svg" width="800" height="500" loading="lazy" decoding="async" alt="">
+            <div class="ficha-cuerpo">
+              <h3>Implementación</h3>
+              <p class="ficha-lema">Dejamos tu asistente listo y funcionando en tu número.</p>
+              <p class="ficha-precio">S/ 800 <span>+ IGV, pago único</span></p>
+              <p class="ficha-total">Total con IGV: S/ 944.00</p>
+              <p>Conectamos tu número a la plataforma oficial de WhatsApp (sigues usando WhatsApp Business en tu celular), cargamos la información de tu negocio y lo probamos contigo antes de empezar.</p>
+              <ul><li>Conexión de tu número de WhatsApp</li><li>Carga de tu catálogo o servicios, horarios y medios de pago</li><li>Mensajes de aviso y recordatorio</li><li>Pruebas y ajustes contigo</li><li>Explicación de cómo usar tu asistente</li></ul>
+              <p class="ficha-condiciones">Se paga una sola vez, al contratar tu primer plan.</p>
+              <button type="button" class="button primary" data-comprar="implementacion" data-nombre="Implementación">Comprar</button>
+            </div>
+          </article>
+          <article class="ficha" id="pagos-culqi">
+            <img src="assets/servicios/pagos-culqi.svg" width="800" height="500" loading="lazy" decoding="async" alt="">
+            <div class="ficha-cuerpo">
+              <h3>Pagos con Culqi</h3>
+              <p class="ficha-lema">Que tus clientes paguen desde el chat y el pago se confirme solo.</p>
+              <p class="ficha-precio">S/ 200 <span>+ IGV, pago único</span></p>
+              <p class="ficha-total">Total con IGV: S/ 236.00</p>
+              <p>Conectamos tu cuenta de Culqi a tu asistente: tu cliente recibe un link seguro para pagar con tarjeta, Yape, billetera o en agentes, y el asistente confirma el pago apenas Culqi lo aprueba. El dinero entra directo a tu cuenta.</p>
+              <ul><li>Link de pago en el chat</li><li>Confirmación automática del pago</li><li>El dinero va directo a tu cuenta de Culqi</li></ul>
+              <p class="ficha-condiciones">Solo para el plan Atiende (Recupera ya lo incluye). Requiere una cuenta de Culqi aprobada a nombre de tu negocio. No incluye las comisiones de Culqi.</p>
+              <button type="button" class="button primary" data-comprar="pagos-culqi" data-nombre="Pagos con Culqi">Comprar</button>
+            </div>
+          </article>
+          <article class="ficha" id="paquete-500-mensajes">
+            <img src="assets/servicios/paquete-500-mensajes.svg" width="800" height="500" loading="lazy" decoding="async" alt="">
+            <div class="ficha-cuerpo">
+              <h3>Paquete de 500 mensajes</h3>
+              <p class="ficha-lema">Mensajes adicionales para tus meses de más movimiento.</p>
+              <p class="ficha-precio">S/ 75 <span>+ IGV, pago único</span></p>
+              <p class="ficha-total">Total con IGV: S/ 88.50</p>
+              <p>Suma 500 mensajes a tu plan. Se usan después de los incluidos y antes de que se cobre el excedente: sale a S/ 0.15 por mensaje, menos que los S/ 0.20 del excedente.</p>
+              <ul><li>500 mensajes adicionales</li><li>Para Atiende o Recupera</li></ul>
+              <p class="ficha-condiciones">Vence a los 3 meses de la compra; lo que no uses se pierde. Requiere un plan activo.</p>
+              <button type="button" class="button primary" data-comprar="paquete-500-mensajes" data-nombre="Paquete de 500 mensajes">Comprar</button>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <dialog class="aviso-compra" id="aviso-compra" aria-labelledby="aviso-compra-titulo">
+      <h3 id="aviso-compra-titulo">Compra en línea</h3>
+      <p>Estamos activando el pago con tarjeta en esta página. Mientras tanto, escríbenos y te ayudamos a contratar <strong data-aviso-servicio></strong>.</p>
+      <div class="actions">
+        <a class="button primary" data-aviso-whatsapp href="https://wa.me/51920435276">Escríbenos por WhatsApp <span aria-hidden="true">↗</span></a>
+        <button type="button" class="button secondary" data-cerrar-aviso>Cerrar</button>
+      </div>
+    </dialog>
 
     <section class="shell section workflow" id="como-funciona" aria-labelledby="workflow-title">
       <div class="section-head">
@@ -141,7 +227,19 @@
     </section>
   </main>
   <footer class="shell footer">
-    <div><strong>FLUNOVA</strong> · RUC 10748575877<p>No es un producto oficial de WhatsApp ni de Meta.</p></div>
+    <div class="pie-empresa">
+      <strong>FLUNOVA</strong>
+      <p>RICARDO ANDRE QUIROZ OSTOS · RUC 10748575877</p>
+      <p>Calle Roma 287, San Isidro, Lima, Perú</p>
+      <p><a href="mailto:rquiroz@flunova.pe">rquiroz@flunova.pe</a> · WhatsApp <a href="https://wa.me/51920435276">+51 920 435 276</a></p>
+      <p class="pie-nota">No es un producto oficial de WhatsApp ni de Meta.</p>
+    </div>
+    <nav class="pie-legal" aria-label="Información legal">
+      <a href="terminos.html">Términos y condiciones</a>
+      <a href="cambios-y-devoluciones.html">Política de cambios y devoluciones</a>
+      <a href="https://app.flunova.pe/politica-privacidad">Política de privacidad</a>
+      <a class="pie-libro" href="libro-reclamaciones.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a1.5 1.5 0 0 0 0 3H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h8M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Libro de Reclamaciones</a>
+    </nav>
   </footer>
 </body>
 </html>

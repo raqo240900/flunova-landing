@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0D1222">
+  <meta name="description" content="Libro de Reclamaciones virtual de Flunova.">
+  <title>Libro de Reclamaciones — FLUNOVA</title>
+  <link rel="canonical" href="https://flunova.pe/libro-reclamaciones.html">
+  <link rel="icon" type="image/svg+xml" href="assets/flunova-icon.svg">
+  <link rel="stylesheet" href="styles.css?v=tienda-1">
+  <script src="libro.js?v=tienda-1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><img width="44" height="44" src="assets/flunova-icon.svg" alt=""><span class="brand-name">FLUNOVA</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="./#servicios">Servicios y precios</a>
+        <a href="./#contacto">Contacto</a>
+      </nav>
+      <a class="button top-cta" href="./#servicios">Ver servicios <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="contenido" class="shell legal">
+    <a class="volver no-imprimir" href="./">&larr; Inicio</a>
+    <div id="libro-formulario">
+    <h1>Libro de Reclamaciones</h1>
+    <p>Conforme a lo establecido en el Código de Protección y Defensa del Consumidor, Flunova cuenta con un Libro de Reclamaciones virtual a tu disposición.</p>
+    <div class="hoja-datos">
+      <p><strong>RICARDO ANDRE QUIROZ OSTOS</strong> · RUC 10748575877</p>
+      <p>Calle Roma 287, San Isidro, Lima · Nombre comercial: Flunova</p>
+      <p>Fecha: <span data-fecha-hoy></span> · El número de tu hoja se asigna al enviarla.</p>
+    </div>
+    <div class="alerta" role="alert" data-alerta hidden></div>
+    <form class="libro" novalidate data-libro action="https://app.flunova.pe/tienda/api/libro" method="post">
+      <fieldset><legend>1. Tus datos</legend>
+        <div class="campo"><label for="nombre">Nombre y apellidos</label><input type="text" id="nombre" name="nombre" maxlength="120" autocomplete="name" required></div>
+        <div class="campo"><label for="tipo_documento">Tipo de documento</label><select id="tipo_documento" name="tipo_documento"><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option></select></div>
+        <div class="campo"><label for="numero_documento">Número de documento</label><input type="text" id="numero_documento" name="numero_documento" maxlength="20" required></div>
+        <div class="campo"><label for="correo">Correo electrónico</label><input type="email" id="correo" name="correo" maxlength="120" autocomplete="email"><p class="ayuda">Ahí te llegará la respuesta. Si no tienes correo, deja tu domicilio.</p></div>
+        <div class="campo"><label for="domicilio">Domicilio (opcional si dejaste tu correo)</label><input type="text" id="domicilio" name="domicilio" maxlength="200" autocomplete="street-address"></div>
+        <div class="campo"><label for="telefono">Teléfono (opcional)</label><input type="text" id="telefono" name="telefono" maxlength="25" inputmode="tel" autocomplete="tel"></div>
+        <div class="campo"><label class="opcion"><input type="checkbox" name="menor_de_edad" value="si"> Soy menor de edad</label></div>
+        <div class="campo"><label for="apoderado">Si eres menor de edad: nombre de tu padre, madre o apoderado</label><input type="text" id="apoderado" name="apoderado" maxlength="120"></div>
+      </fieldset>
+      <fieldset><legend>2. Lo que contrataste</legend>
+        <div class="campo" data-campo="tipo_bien"><label class="opcion"><input type="radio" name="tipo_bien" value="producto"> Producto</label>
+          <label class="opcion"><input type="radio" name="tipo_bien" value="servicio" checked> Servicio</label></div>
+        <div class="campo"><label for="monto">Monto reclamado en soles (opcional)</label><input type="text" id="monto" name="monto" maxlength="15" inputmode="decimal"></div>
+        <div class="campo"><label for="descripcion_bien">Descripción del producto o servicio</label><input type="text" id="descripcion_bien" name="descripcion_bien" maxlength="300" placeholder="Por ejemplo: Plan Atiende"></div>
+      </fieldset>
+      <fieldset><legend>3. Detalle</legend>
+        <div class="campo" data-campo="tipo"><label class="opcion"><input type="radio" name="tipo" value="reclamo"> <span><strong>Reclamo</strong><br><span class="ayuda">Reclamo: disconformidad relacionada a los productos o servicios.</span></span></label>
+          <label class="opcion"><input type="radio" name="tipo" value="queja"> <span><strong>Queja</strong><br><span class="ayuda">Queja: disconformidad no relacionada a los productos o servicios; o malestar o descontento respecto a la atención al público.</span></span></label></div>
+        <div class="campo"><label for="detalle">Detalle: ¿qué pasó?</label><textarea id="detalle" name="detalle" maxlength="2000"></textarea></div>
+        <div class="campo"><label for="pedido">Pedido: ¿qué solución pides?</label><textarea id="pedido" name="pedido" maxlength="1000"></textarea></div>
+      </fieldset>
+      <div class="trampa" aria-hidden="true"><label for="sitio_web">No llenar</label><input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
+      <p class="ayuda">La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI. El proveedor deberá dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles improrrogables.</p>
+      <p class="ayuda">Usaremos tus datos solo para atender esta hoja y responderte, y los guardaremos el tiempo que exige la ley. Más detalles en la <a href="https://app.flunova.pe/politica-privacidad">Política de privacidad</a>.</p>
+      <p><button class="button primary" type="submit" data-enviar>Enviar mi hoja</button></p>
+    </form>
+    </div>
+    <div id="libro-constancia" class="constancia" hidden tabindex="-1"></div>
+  </main>
+  <footer class="shell footer">
+    <div class="pie-empresa">
+      <strong>FLUNOVA</strong>
+      <p>RICARDO ANDRE QUIROZ OSTOS · RUC 10748575877</p>
+      <p>Calle Roma 287, San Isidro, Lima, Perú</p>
+      <p><a href="mailto:rquiroz@flunova.pe">rquiroz@flunova.pe</a> · WhatsApp <a href="https://wa.me/51920435276">+51 920 435 276</a></p>
+      <p class="pie-nota">No es un producto oficial de WhatsApp ni de Meta.</p>
+    </div>
+    <nav class="pie-legal" aria-label="Información legal">
+      <a href="terminos.html">Términos y condiciones</a>
+      <a href="cambios-y-devoluciones.html">Política de cambios y devoluciones</a>
+      <a href="https://app.flunova.pe/politica-privacidad">Política de privacidad</a>
+      <a class="pie-libro" href="libro-reclamaciones.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a1.5 1.5 0 0 0 0 3H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h8M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Libro de Reclamaciones</a>
+    </nav>
+  </footer>
+</body>
+</html>
