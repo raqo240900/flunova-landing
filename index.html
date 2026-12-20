@@ -8,8 +8,8 @@
   <title>FLUNOVA — Asistente virtual de atención y ventas</title>
   <link rel="canonical" href="https://flunova.pe/">
   <link rel="icon" type="image/svg+xml" href="assets/flunova-icon.svg">
-  <link rel="stylesheet" href="styles.css?v=precios-3">
-  <script src="app.js?v=contacto-3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=portada-1">
+  <script src="app.js?v=portada-1" defer></script>
   <script src="tienda.js?v=tienda-4" defer></script>
 </head>
 <body>
@@ -33,7 +33,10 @@
         <h1 id="hero-title"><span class="hero-title-main">Atiende, vende y agenda tu propio negocio</span> <span class="hero-title-accent">sin salir de WhatsApp</span></h1>
         <p class="intro">Flunova responde consultas, toma pedidos y reserva citas con tu catálogo, tus tarifas y tus horarios.</p>
         <div class="actions">
-          <a class="button primary" href="https://wa.me/51920435276?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Flunova%20y%20me%20gustar%C3%ADa%20pedir%20una%20demo%20gratis%20para%20mi%20negocio.">Demo gratis por WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="https://wa.me/51920435276?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Flunova%20y%20me%20gustar%C3%ADa%20pedir%20una%20demo%20gratis%20para%20mi%20negocio."><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" d="M12 1a10.9 10.9 0 0 0-9.5 16.3L1 23l5.9-1.5A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.5 16.8l-.4-.2-3.3.9.9-3.3-.3-.4A9 9 0 0 1 12 3Z"/>
+        <path d="M8.4 6.8c-.5 0-1.6 1.2-1.6 2.6 0 2.6 4.2 8 8.4 8 1.3 0 2.6-1.1 2.6-2.5 0-.4-2.7-1.7-3-1.6l-1.3 1.4a8 8 0 0 1-4-3.7l1-1.3c.2-.4-.9-2.9-1.1-2.9Z"/>
+      </svg> Demo gratis por WhatsApp</a>
           <a class="button secondary" href="#demostracion">Ver demo <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-note">La demo usa el catálogo o los servicios de tu negocio y es sin compromiso.</p>
@@ -79,9 +82,9 @@
           <h2 id="sectors-title">Si tus clientes te escriben por WhatsApp, Flunova puede ayudarte</h2>
         </div>
         <div class="sectors">
-          <article><span class="sector-icon" aria-hidden="true">🦷 🐶</span><h3>Clínicas dentales y veterinarias</h3><p>Responde preguntas y reserva citas según tus horarios.</p></article>
-          <article><span class="sector-icon" aria-hidden="true">💇 💅</span><h3>Peluquerías y salones</h3><p>Comparte tarifas y ofrece los turnos disponibles.</p></article>
-          <article><span class="sector-icon" aria-hidden="true">💐 🍰 🛍️</span><h3>Florerías, pastelerías y comercios</h3><p>Muestra tu catálogo y recibe pedidos anticipados.</p></article>
+          <article><img src="assets/sectores/clinicas.svg" width="360" height="160" loading="lazy" decoding="async" alt=""><h3>Clínicas dentales y veterinarias</h3><p>Responde preguntas y reserva citas según tus horarios.</p></article>
+          <article><img src="assets/sectores/salones.svg" width="360" height="160" loading="lazy" decoding="async" alt=""><h3>Peluquerías y salones</h3><p>Comparte tarifas y ofrece los turnos disponibles.</p></article>
+          <article><img src="assets/sectores/comercios.svg" width="360" height="160" loading="lazy" decoding="async" alt=""><h3>Florerías, pastelerías y comercios</h3><p>Muestra tu catálogo y recibe pedidos anticipados.</p></article>
         </div>
       </div>
     </section>
@@ -257,7 +260,7 @@
         <h2 id="workflow-title">Tus clientes escriben al chat de siempre</h2>
         <img class="workflow-mascot" src="assets/flunova-mascot-explaining.webp" width="512" height="512" loading="lazy" decoding="async" alt="">
       </div>
-      <ol class="steps">
+      <ol class="steps" role="list">
         <li><div><h3>Tu cliente consulta, pide o reserva</h3><p>Escribe a tu negocio por WhatsApp como lo hace habitualmente.</p></div></li>
         <li><div><h3>Flunova responde con los datos de tu negocio</h3><p>Usa tu catálogo, tus tarifas y tus horarios para atender consultas, tomar pedidos y reservar citas según la disponibilidad.</p></div></li>
         <li><div><h3>Tú intervienes cuando hace falta</h3><p>Recibes un aviso si llega un reclamo, una consulta que requiere revisión o un pago que debes aprobar.</p></div></li>
@@ -285,9 +288,15 @@
             <p><b>Asistente:</b> Pago confirmado. Tu cita queda confirmada para mañana a las 10:00 a. m. con la Dra. Karla. ¡Te esperamos, Luis!</p>
           </details>
         </div>
-        <video controls playsinline preload="metadata" src="demo_conversacion.mp4?v=demo-ficticia" poster="demo_conversacion_poster.jpg?v=demo-ficticia" width="720" height="1280" aria-label="Demostración de una reserva en una clínica ficticia" aria-describedby="transcripcion">
-          <a href="demo_conversacion.mp4?v=demo-ficticia">Abrir el video de demostración</a>
-        </video>
+        <div class="demo-phone">
+          <video controls playsinline preload="metadata" src="demo_conversacion.mp4?v=demo-ficticia" poster="demo_conversacion_poster.jpg?v=portada-1" width="720" height="1280" aria-label="Demostración de una reserva en una clínica ficticia" aria-describedby="transcripcion">
+            <a href="demo_conversacion.mp4?v=demo-ficticia">Abrir el video de demostración</a>
+          </video>
+          <button class="demo-play" type="button" aria-label="Reproducir demostración de 45 segundos" hidden>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 1 17 9 3 17Z"/></svg>
+            Ver demo · 0:45
+          </button>
+        </div>
       </div>
     </section>
 

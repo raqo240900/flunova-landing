@@ -51,8 +51,18 @@ buttons.forEach(button => {
     buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
     title.textContent = example.name;
     avatar.textContent = example.initials;
-    messages.forEach((message, index) => { message.textContent = example.messages[index]; });
+    const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    messages.forEach((message, index) => {
+      const bubble = message.parentElement;
+      bubble.getAnimations?.().forEach(animation => animation.cancel());
+      message.textContent = example.messages[index];
+      if (motion) bubble.animate?.([
+        { opacity: 0, transform: "translateY(6px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ], { duration: 220, delay: index * 110, easing: "ease-out", fill: "backwards" });
+    });
     caption.textContent = example.caption;
+    refreshShortcut();
   });
 });
 
@@ -112,3 +122,22 @@ for (const event of ["play", "pause", "ended"]) demoVideo.addEventListener(event
 new MutationObserver(refreshShortcut).observe(checkout, { attributes: true, attributeFilter: ["open"] });
 if ("ResizeObserver" in window) new ResizeObserver(refreshShortcut).observe(document.body);
 refreshShortcut();
+
+const demoPlay = document.querySelector(".demo-play");
+if (demoPlay && !demoVideo.error && demoVideo.paused) {
+  function enableVideoControls() {
+    const transferFocus = document.activeElement === demoPlay;
+    demoVideo.controls = true;
+    demoPlay.hidden = true;
+    if (transferFocus) demoVideo.focus();
+  }
+
+  demoVideo.addEventListener("play", enableVideoControls);
+  demoVideo.addEventListener("error", enableVideoControls);
+  demoPlay.addEventListener("click", () => {
+    enableVideoControls();
+    demoVideo.play().catch(enableVideoControls);
+  });
+  demoPlay.hidden = false;
+  demoVideo.controls = false;
+}
