@@ -1,17 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none">
   <defs>
-    <linearGradient id="blue" x2=".85" y2="1"><stop stop-color="#52def8"/><stop offset=".49" stop-color="#385afa"/><stop offset="1" stop-color="#b36df4"/></linearGradient>
-    <linearGradient id="ice" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#38c6f4"/></linearGradient>
-    <radialGradient id="halo"><stop stop-color="#4256ed" stop-opacity=".48"/><stop offset="1" stop-color="#4256ed" stop-opacity="0"/></radialGradient>
+    <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="144" y1="34" x2="209" y2="129">
+      <stop stop-color="#55DBFF"/>
+      <stop offset=".5" stop-color="#416AFF"/>
+      <stop offset="1" stop-color="#BB79FF"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".65" y2="1">
+      <stop stop-color="#B5F6FF"/>
+      <stop offset="1" stop-color="#57BEFF"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="180" cy="80" rx="169" ry="80" fill="url(#halo)"/>
-  <ellipse cx="180" cy="82" rx="132" ry="42" transform="rotate(-12 180 82)" stroke="#38498c"/>
-  <circle cx="64" cy="119" r="4" fill="#aa84ff"/>
-  <circle cx="284" cy="36" r="4" fill="#58d8ff"/>
-  <path fill="#83ddff" d="M87 30Q88 46 101 47Q88 49 87 64Q85 49 73 47Q85 46 87 30M282 91Q283 101 292 102Q283 103 282 113Q280 103 272 102Q280 101 282 91"/>
-  <g stroke="#889aff" stroke-width="9"><circle cx="141" cy="114" r="17"/><circle cx="216" cy="114" r="17"/></g>
-  <path fill="url(#blue)" d="M148 99L232 24Q236 42 216 59L155 107Z"/>
-  <path fill="url(#ice)" d="M208 101L125 24Q120 43 143 62L202 108Z"/>
-  <circle cx="179" cy="78" r="9" fill="#132250" stroke="#b6dcff" stroke-width="3"/>
-  <path fill="#ce92ff" d="M180 16Q182 36 198 38Q182 40 180 59Q177 40 162 38Q177 36 180 16"/>
+  <g fill="url(#brand)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(180 82) scale(.86) rotate(30) translate(-180 -80)">
+      <path fill-rule="evenodd" d="M140 29Q159 38 204 92A19 19 0 1 1 190 103L152 58Q140 44 140 29ZM207 101a9 9 0 1 0 .01 0Z"/>
+      <path fill="url(#light)" d="M220 29Q220 45 209 57L181 90L171 80Q202 39 220 29Z"/>
+      <path fill-rule="evenodd" d="M171 80L181 90L170 103A19 19 0 1 1 157 92ZM153 101a9 9 0 1 0 .01 0Z"/>
+      <circle cx="180" cy="80" r="4" fill="#122050"/>
+    </g>
+  </g>
 </svg>
