@@ -2,12 +2,17 @@
   <defs>
     <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="144" y1="34" x2="209" y2="129">
       <stop stop-color="#55DBFF"/>
-      <stop offset=".5" stop-color="#6488FF"/>
-      <stop offset="1" stop-color="#AC82FF"/>
+      <stop offset=".5" stop-color="#416AFF"/>
+      <stop offset="1" stop-color="#BB79FF"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".65" y2="1">
+      <stop stop-color="#B5F6FF"/>
+      <stop offset="1" stop-color="#57BEFF"/>
     </linearGradient>
   </defs>
-  <g stroke="url(#brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M149 60H211Q218 60 219 68L224 115Q225 126 214 126H146Q135 126 136 115L141 68Q142 60 149 60Z"/>
-    <path d="M161 70V53a19 19 0 0 1 38 0V70"/>
+  <g fill="url(#brand)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#504ACC" d="M150 55H216L227 115Q228 123 220 123H192Z"/>
+    <path d="M150 55H211L204 115Q203 123 195 123H141Q132 123 133 114L140 64Q141 55 150 55Z"/>
+    <path d="M157 65L159 51C162 28 197 27 194 52L192 65" stroke="url(#light)" stroke-width="8" fill="none"/>
   </g>
 </svg>

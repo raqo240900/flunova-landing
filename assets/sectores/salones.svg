@@ -2,14 +2,20 @@
   <defs>
     <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="144" y1="34" x2="209" y2="129">
       <stop stop-color="#55DBFF"/>
-      <stop offset=".5" stop-color="#6488FF"/>
-      <stop offset="1" stop-color="#AC82FF"/>
+      <stop offset=".5" stop-color="#416AFF"/>
+      <stop offset="1" stop-color="#BB79FF"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".65" y2="1">
+      <stop stop-color="#B5F6FF"/>
+      <stop offset="1" stop-color="#57BEFF"/>
     </linearGradient>
   </defs>
-  <g stroke="url(#brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="148" cy="110" r="15"/>
-    <circle cx="212" cy="110" r="15"/>
-    <path d="M159 99L220 35M201 99L140 35"/>
-    <circle cx="180" cy="77" r="8" fill="#0D1222" stroke-width="5"/>
+  <g fill="url(#brand)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(180 82) scale(.86) rotate(30) translate(-180 -80)">
+      <path fill-rule="evenodd" d="M140 29Q159 38 204 92A19 19 0 1 1 190 103L152 58Q140 44 140 29ZM207 101a9 9 0 1 0 .01 0Z"/>
+      <path fill="url(#light)" d="M220 29Q220 45 209 57L181 90L171 80Q202 39 220 29Z"/>
+      <path fill-rule="evenodd" d="M171 80L181 90L170 103A19 19 0 1 1 157 92ZM153 101a9 9 0 1 0 .01 0Z"/>
+      <circle cx="180" cy="80" r="4" fill="#122050"/>
+    </g>
   </g>
 </svg>

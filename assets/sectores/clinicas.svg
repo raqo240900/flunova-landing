@@ -2,13 +2,17 @@
   <defs>
     <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="144" y1="34" x2="209" y2="129">
       <stop stop-color="#55DBFF"/>
-      <stop offset=".5" stop-color="#6488FF"/>
-      <stop offset="1" stop-color="#AC82FF"/>
+      <stop offset=".5" stop-color="#416AFF"/>
+      <stop offset="1" stop-color="#BB79FF"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".65" y2="1">
+      <stop stop-color="#B5F6FF"/>
+      <stop offset="1" stop-color="#57BEFF"/>
     </linearGradient>
   </defs>
-  <g stroke="url(#brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M180 40C155 25 132 38 137 64C139 75 145 80 147 94C150 111 153 126 161 126C171 126 168 97 180 97S189 126 199 126C207 126 210 111 213 94C215 80 221 75 223 64C228 38 205 25 180 40Z"/>
-    <g fill="#8BDFFF" stroke="none">
+  <g fill="url(#brand)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 40C151 23 130 39 136 65C139 75 145 80 147 94C150 111 153 126 161 126C171 126 168 97 180 97S189 126 199 126C207 126 210 111 213 94C215 80 221 75 224 65C230 39 210 23 184 38L199 49Q193 49 180 40Z"/>
+    <g fill="#E6FAFF" stroke="none">
       <ellipse cx="165" cy="68" rx="3.7" ry="5.2" transform="rotate(-28 165 68)"/>
       <ellipse cx="174.5" cy="60" rx="3.8" ry="5.5"/>
       <ellipse cx="185.5" cy="60" rx="3.8" ry="5.5"/>
