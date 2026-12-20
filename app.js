@@ -198,3 +198,36 @@ function setupNavigation(header) {
 
 const landingHeader = document.querySelector(".landing .top");
 if (landingHeader) setupNavigation(landingHeader);
+
+// Medición por carga de página. Sin cookies, direcciones, texto del chat ni datos de compra.
+// Un clic de WhatsApp indica intención, no un mensaje enviado ni una demo confirmada.
+function recordInteraction(action, source) {
+  const name = `flunova:${action}:${source}`;
+  window.performance?.mark?.(name);
+  document.dispatchEvent(new CustomEvent("flunova:interaccion", { detail: { action, source } }));
+}
+
+document.addEventListener("click", event => {
+  const target = event.target.closest("a, button");
+  if (!target) return;
+  if (target.matches(".hero .primary")) recordInteraction("demo_whatsapp", "portada");
+  else if (target.matches(".contact .primary")) recordInteraction("demo_whatsapp", "contacto");
+  else if (target.matches(".floating-whatsapp")) recordInteraction("demo_whatsapp", "flotante");
+  else if (target.matches(".top-cta")) recordInteraction("ir_contacto", "menu");
+  else if (target.matches('a[href="#demostracion"]')) {
+    const source = target.closest(".top") ? "menu" : target.closest(".faq") ? "preguntas" : "portada";
+    recordInteraction("ver_ejemplo", source);
+  } else if (target.matches("[data-comprar]")) {
+    recordInteraction("abrir_compra", target.dataset.comprar);
+  }
+});
+
+let started = false;
+demoVideo.addEventListener("playing", () => {
+  if (!started) recordInteraction("reproduccion", "ejemplo");
+  started = true;
+});
+demoVideo.addEventListener("ended", () => {
+  started = false;
+  recordInteraction("video_completo", "ejemplo");
+});

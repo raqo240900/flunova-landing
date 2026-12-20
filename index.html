@@ -7,10 +7,35 @@
   <meta name="description" content="Flunova atiende consultas, toma pedidos y agenda citas por WhatsApp con el catálogo, las tarifas y los horarios de tu negocio.">
   <title>FLUNOVA — Asistente virtual de atención y ventas</title>
   <link rel="canonical" href="https://flunova.pe/">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="FLUNOVA">
+  <meta property="og:url" content="https://flunova.pe/">
+  <meta property="og:title" content="FLUNOVA — Asistente virtual de atención y ventas">
+  <meta property="og:description" content="Flunova atiende consultas, toma pedidos y agenda citas por WhatsApp con el catálogo, las tarifas y los horarios de tu negocio.">
+  <meta property="og:image" content="https://flunova.pe/assets/flunova-social.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FLUNOVA — Atiende, vende y agenda citas por WhatsApp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://flunova.pe/assets/flunova-social.jpg">
+  <meta name="twitter:image:alt" content="FLUNOVA — Atiende, vende y agenda citas por WhatsApp">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "FLUNOVA",
+      "url": "https://flunova.pe/",
+      "inLanguage": "es-PE",
+      "description": "Flunova atiende consultas, toma pedidos y agenda citas por WhatsApp con el catálogo, las tarifas y los horarios de tu negocio."
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/flunova-icon.svg">
-  <link rel="stylesheet" href="styles.css?v=fase4-1">
-  <script src="app.js?v=fase4-1" defer></script>
-  <script src="tienda.js?v=tienda-4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=fase5-1">
+  <script src="app.js?v=fase5-1" defer></script>
+  <script src="tienda.js?v=tienda-5" defer></script>
 </head>
 <body class="landing">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -27,7 +52,7 @@
         <a href="#negocios">¿Es para tu negocio?</a>
         <a href="#servicios">Servicios y precios</a>
         <a href="#como-funciona">¿Cómo funciona?</a>
-        <a href="#demostracion">Ver video</a>
+        <a href="#demostracion">Ver ejemplo</a>
         <a href="#funciones">Funciones</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
@@ -45,7 +70,7 @@
         <path fill-rule="evenodd" d="M12 1a10.9 10.9 0 0 0-9.5 16.3L1 23l5.9-1.5A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.5 16.8l-.4-.2-3.3.9.9-3.3-.3-.4A9 9 0 0 1 12 3Z"/>
         <path d="M8.4 6.8c-.5 0-1.6 1.2-1.6 2.6 0 2.6 4.2 8 8.4 8 1.3 0 2.6-1.1 2.6-2.5 0-.4-2.7-1.7-3-1.6l-1.3 1.4a8 8 0 0 1-4-3.7l1-1.3c.2-.4-.9-2.9-1.1-2.9Z"/>
       </svg> Demo gratis por WhatsApp</a>
-          <a class="button secondary" href="#demostracion">Ver video <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#demostracion">Ver ejemplo <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-note">Usamos un producto o servicio de tu negocio como ejemplo. Sin compromiso.</p>
       </div>
@@ -59,7 +84,7 @@
           <button type="button" aria-pressed="false" data-example-option="pedidos">Pedidos</button>
           <button type="button" aria-pressed="false" data-example-option="consultas">Consultas</button>
         </div>
-        <div class="chat" aria-label="Conversación de ejemplo" aria-live="polite">
+        <div class="chat" role="region" aria-label="Conversación de ejemplo" aria-live="polite" aria-atomic="true">
           <div class="chat-header">
             <span class="chat-avatar" aria-hidden="true" id="chat-avatar">SD</span>
             <div><strong id="chat-title">Sonrisa Dental</strong><small>Asistente del negocio</small></div>
@@ -123,7 +148,7 @@
               <p>Contesta al momento las consultas de tus clientes en el WhatsApp de tu negocio, en el horario que tú elijas. Arma pedidos con tu catálogo o agenda citas con tu horario real, y te pasa los casos que necesitan una persona.</p>
             </details>
             <p class="ficha-condiciones">Si pasas los 2,000 mensajes, tu asistente sigue respondiendo: cada mensaje adicional cuesta S/ 0.20 + IGV y se suma a tu estado de cuenta del mes siguiente. Cobro mensual a tu tarjeta; puedes darlo de baja cuando quieras. Requiere la Implementación. No incluye las tarifas de Meta por conversaciones de WhatsApp.</p>
-            <button type="button" class="button primary" data-comprar="atiende" data-nombre="Plan Atiende" data-total="295.00" data-periodo="al mes">Suscribirme</button>
+            <button type="button" class="button primary" data-comprar="atiende" data-nombre="Plan Atiende" data-total="295.00" data-periodo="al mes" aria-haspopup="dialog">Suscribirme<span class="sr-only"> al Plan Atiende</span></button>
         </article>
         <article class="ficha" id="plan-recupera">
             <div class="ficha-cabecera">
@@ -143,7 +168,7 @@
               <p>Cobra por ti: envía el link de pago de Culqi en el chat y confirma el pago apenas se aprueba. Recupera ventas: les escribe a quienes no terminaron su pedido y a los clientes que dejaron de comprar, si aceptaron recibir tus mensajes.</p>
             </details>
             <p class="ficha-condiciones">Si pasas los 4,000 mensajes, tu asistente sigue respondiendo: cada mensaje adicional cuesta S/ 0.20 + IGV y se suma a tu estado de cuenta del mes siguiente. Cobro mensual a tu tarjeta; puedes darlo de baja cuando quieras. Requiere la Implementación y una cuenta de Culqi a nombre de tu negocio. No incluye las tarifas de Meta ni las comisiones de Culqi.</p>
-            <button type="button" class="button primary" data-comprar="recupera" data-nombre="Plan Recupera" data-total="590.00" data-periodo="al mes">Suscribirme</button>
+            <button type="button" class="button primary" data-comprar="recupera" data-nombre="Plan Recupera" data-total="590.00" data-periodo="al mes" aria-haspopup="dialog">Suscribirme<span class="sr-only"> al Plan Recupera</span></button>
         </article>
       </div>
 
@@ -165,7 +190,7 @@
               <ul><li>Conexión de tu número de WhatsApp Business</li><li>Carga de tu catálogo o servicios, horarios y medios de pago</li><li>Mensajes de confirmación y recordatorio aprobados por WhatsApp</li><li>Pruebas y ajustes contigo antes de empezar</li><li>Explicación de cómo usar tu asistente</li></ul>
             </details>
             <p class="ficha-condiciones">Pago único, al contratar tu primer plan. Necesitas tu número con la aplicación WhatsApp Business y acceso a la cuenta de Facebook de tu negocio. Una vez empezado el trabajo, no se devuelve.</p>
-            <button type="button" class="button primary" data-comprar="implementacion" data-nombre="Implementación" data-total="944.00" data-periodo="pago único">Comprar</button>
+            <button type="button" class="button primary" data-comprar="implementacion" data-nombre="Implementación" data-total="944.00" data-periodo="pago único" aria-haspopup="dialog">Comprar<span class="sr-only"> Implementación</span></button>
         </article>
 
       <h3 class="grupo-precio">Servicios adicionales</h3>
@@ -188,7 +213,7 @@
               <p>Conectamos tu cuenta de Culqi a tu asistente: tu cliente recibe un link seguro para pagar con tarjeta, Yape, billetera o en agentes, y el asistente confirma el pago apenas Culqi lo aprueba. El dinero entra directo a tu cuenta.</p>
             </details>
             <p class="ficha-condiciones">Se paga una sola vez; tu plan Atiende sigue en S/ 250 + IGV al mes. Solo para el plan Atiende (Recupera ya lo incluye). Requiere una cuenta de Culqi aprobada a nombre de tu negocio. No incluye las comisiones de Culqi.</p>
-            <button type="button" class="button primary" data-comprar="pagos-culqi" data-nombre="Pagos con Culqi" data-total="236.00" data-periodo="pago único">Comprar</button>
+            <button type="button" class="button primary" data-comprar="pagos-culqi" data-nombre="Pagos con Culqi" data-total="236.00" data-periodo="pago único" aria-haspopup="dialog">Comprar<span class="sr-only"> Pagos con Culqi</span></button>
         </article>
         <article class="ficha" id="paquete-500-mensajes">
             <div class="ficha-cabecera">
@@ -208,7 +233,7 @@
               <p>Suma 500 mensajes a tu plan por S/ 0.15 cada uno, en lugar de S/ 0.20 por mensaje adicional. Se usan cuando se acaban los mensajes incluidos de tu plan, y solo después se cobran mensajes adicionales.</p>
             </details>
             <p class="ficha-condiciones">Pago único. Vence a los 3 meses de la compra; los mensajes que no uses se pierden. Requiere un plan activo.</p>
-            <button type="button" class="button primary" data-comprar="paquete-500" data-nombre="Paquete de 500 mensajes" data-total="88.50" data-periodo="pago único">Comprar</button>
+            <button type="button" class="button primary" data-comprar="paquete-500" data-nombre="Paquete de 500 mensajes" data-total="88.50" data-periodo="pago único" aria-haspopup="dialog">Comprar<span class="sr-only"> Paquete de 500 mensajes</span></button>
         </article>
       </div>
     </section>
@@ -227,7 +252,7 @@
           <div class="campo"><label for="c-direccion">Dirección</label><input type="text" id="c-direccion" name="direccion" maxlength="100" autocomplete="street-address" required></div>
           <div class="campo"><label for="c-ciudad">Ciudad</label><input type="text" id="c-ciudad" name="ciudad" maxlength="30" autocomplete="address-level2" value="Lima" required></div>
           <div class="campo"><label for="c-negocio">Nombre de tu negocio</label><input type="text" id="c-negocio" name="negocio" maxlength="100" autocomplete="organization" required></div>
-          <div class="campo" data-campo="acepta"><label class="opcion"><input type="checkbox" name="acepta" value="si"> <span>Acepto los <a href="terminos.html" target="_blank">Términos y condiciones</a> y la <a href="cambios-y-devoluciones.html" target="_blank">Política de cambios y devoluciones</a>.</span></label></div>
+          <div class="campo" data-campo="acepta"><label class="opcion"><input type="checkbox" name="acepta" value="si" required> <span>Acepto los <a href="terminos.html" target="_blank">Términos y condiciones</a> y la <a href="cambios-y-devoluciones.html" target="_blank">Política de cambios y devoluciones</a>.</span></label></div>
           <div class="trampa" aria-hidden="true"><label for="c-sitio">No llenar</label><input type="text" id="c-sitio" name="sitio_web" tabindex="-1" autocomplete="off"></div>
           <p class="ayuda" data-ayuda-mensual hidden>Los planes se cobran cada mes a tu tarjeta con Culqi, desde hoy. Puedes darlos de baja cuando quieras.</p>
           <p class="ayuda">Pagas con tarjeta de crédito o débito en la ventana segura de Culqi: Flunova no ve ni guarda los datos de tu tarjeta.</p>
@@ -297,12 +322,12 @@
           </details>
         </div>
         <div class="demo-phone">
-          <video controls playsinline preload="metadata" src="demo_conversacion.mp4?v=demo-ficticia" poster="demo_conversacion_poster.jpg?v=portada-1" width="720" height="1280" aria-label="Demostración de una reserva en una clínica ficticia" aria-describedby="transcripcion">
+          <video controls playsinline preload="none" src="demo_conversacion.mp4?v=demo-ficticia" poster="assets/demo-poster.webp" width="720" height="1280" aria-label="Demostración de una reserva en una clínica ficticia" aria-describedby="transcripcion">
             <a href="demo_conversacion.mp4?v=demo-ficticia">Abrir el video de demostración</a>
           </video>
-          <button class="demo-play" type="button" aria-label="Reproducir demostración de 45 segundos" hidden>
+          <button class="demo-play" type="button" aria-label="Ver ejemplo de 45 segundos" hidden>
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 1 17 9 3 17Z"/></svg>
-            Ver demo · 0:45
+            Ver ejemplo · 0:45
           </button>
         </div>
       </div>
