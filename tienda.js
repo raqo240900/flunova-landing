@@ -32,6 +32,12 @@
     accionesEstado.hidden = !conAcciones;
   }
 
+  // Nuestro diálogo es modal: mientras está abierto, el navegador bloquea todo lo demás de la página, también las ventanas de
+  // Culqi (Checkout y 3DS). Por eso se cierra antes de abrirlas y se vuelve a abrir con el resultado.
+  function volverAlDialogo() {
+    if (!dialogo.open && typeof dialogo.showModal === "function") dialogo.showModal();
+  }
+
   function aWhatsapp(texto) {
     paso("whatsapp");
     dialogo.querySelector("[data-compra-whatsapp-texto]").textContent = texto;
@@ -124,6 +130,7 @@
   //    suscripciones): el monto mensual lo cobra la suscripción.
   function abrirCheckout() {
     estado("Completa los datos de tu tarjeta en la ventana de Culqi…");
+    let respondio = false;
     const mensual = compra.tipo === "mensual";
     const checkout = new CulqiCheckout(compra.llave_publica, {
       settings: { title: "Flunova", currency: "PEN", amount: mensual ? 0 : compra.total },
@@ -131,6 +138,8 @@
                  paymentMethods: { tarjeta: true, yape: false, billetera: false, bancaMovil: false, agente: false, cuotealo: false } },
     });
     checkout.culqi = () => {
+      respondio = true;
+      volverAlDialogo();
       if (checkout.token) {
         tokenActual = checkout.token.id;
         correoActual = checkout.token.email || "";
@@ -143,6 +152,13 @@
         estado("Hubo un problema con tu tarjeta: " + mensaje, true);
       }
     };
+    checkout.closeCheckout = () => {
+      // La persona cerró la ventana de Culqi sin pagar.
+      if (respondio) return;
+      estado("Cerraste la ventana de pago. No se hizo ningún cobro.", true);
+      volverAlDialogo();
+    };
+    dialogo.close();
     checkout.open();
   }
 
@@ -179,8 +195,10 @@
       charge: { totalAmount: compra.total, returnUrl: window.location.href, currency: "PEN" },
       card: { email: correoActual || form.elements.correo.value },
     };
-    Culqi3DS.options = { showModal: true, showLoading: true, showIcon: true, closeModalAction: () => {},
+    Culqi3DS.options = { showModal: true, showLoading: true, showIcon: true,
+                         closeModalAction: () => { estado("Se cerró la verificación de tu banco. No se hizo ningún cobro.", true); volverAlDialogo(); },
                          style: { btnColor: "#2D5BF6", btnTextColor: "#FFFFFF" } };
+    dialogo.close();
     Culqi3DS.initAuthentication(tokenActual);
   }
 
@@ -188,6 +206,7 @@
   window.addEventListener("message", evento => {
     if (evento.origin !== window.location.origin || !compra) return;
     const r = evento.data || {};
+    if (r.parameters3DS || r.error) volverAlDialogo();
     if (r.parameters3DS) {
       estado("Autenticación confirmada. Procesando tu pago…");
       enviarCargo(r.parameters3DS);
