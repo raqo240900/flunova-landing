@@ -230,7 +230,7 @@
     const mensual = c.tipo === "mensual";
     dialogo.querySelector("[data-constancia-mensaje]").textContent = mensual
       ? (c.estado === "pagada" ? "Tu suscripción quedó activa y el primer mes ya está pagado."
-                               : "Tu suscripción quedó registrada. Culqi hará el cobro del primer mes en las próximas horas.")
+                               : "Tu suscripción quedó registrada. Culqi hará el cobro del primer mes en breve.")
       : "Tu pago fue aprobado.";
     const dl = dialogo.querySelector("[data-constancia-datos]");
     dl.replaceChildren();
