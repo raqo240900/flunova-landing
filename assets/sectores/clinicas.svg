@@ -1,16 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none">
   <defs>
-    <linearGradient id="blue" x2=".85" y2="1"><stop stop-color="#52def8"/><stop offset=".49" stop-color="#385afa"/><stop offset="1" stop-color="#b36df4"/></linearGradient>
-    <linearGradient id="ice" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#38c6f4"/></linearGradient>
-    <radialGradient id="halo"><stop stop-color="#4256ed" stop-opacity=".48"/><stop offset="1" stop-color="#4256ed" stop-opacity="0"/></radialGradient>
+    <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="144" y1="34" x2="209" y2="129">
+      <stop stop-color="#55DBFF"/>
+      <stop offset=".5" stop-color="#6488FF"/>
+      <stop offset="1" stop-color="#AC82FF"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="180" cy="80" rx="169" ry="80" fill="url(#halo)"/>
-  <ellipse cx="180" cy="82" rx="132" ry="42" transform="rotate(-12 180 82)" stroke="#38498c"/>
-  <circle cx="64" cy="119" r="4" fill="#aa84ff"/>
-  <circle cx="284" cy="36" r="4" fill="#58d8ff"/>
-  <path fill="#83ddff" d="M87 30Q88 46 101 47Q88 49 87 64Q85 49 73 47Q85 46 87 30M282 91Q283 101 292 102Q283 103 282 113Q280 103 272 102Q280 101 282 91"/>
-  <path fill="url(#blue)" stroke="#9bcaff" stroke-width="2" d="M159 31C121 10 103 49 118 78C128 97 124 134 140 134C154 134 145 91 160 91S167 134 181 134C198 134 192 98 203 77C219 43 195 12 159 31Z"/>
-  <path d="M132 61Q130 38 150 44L165 48" stroke="white" stroke-width="5" opacity=".85"/>
-  <circle cx="215" cy="95" r="36" fill="#182757" stroke="#7398ff" stroke-width="3"/>
-  <g fill="#61e3fc"><ellipse cx="200" cy="92" rx="4" ry="6" transform="rotate(-30 200 92)"/><ellipse cx="210" cy="83" rx="4" ry="6"/><ellipse cx="221" cy="83" rx="4" ry="6"/><ellipse cx="230" cy="92" rx="4" ry="6" transform="rotate(30 230 92)"/><path d="M203 105Q215 83 227 105Q231 116 215 111Q199 116 203 105"/></g>
+  <g stroke="url(#brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 40C155 25 132 38 137 64C139 75 145 80 147 94C150 111 153 126 161 126C171 126 168 97 180 97S189 126 199 126C207 126 210 111 213 94C215 80 221 75 223 64C228 38 205 25 180 40Z"/>
+    <g fill="#8BDFFF" stroke="none">
+      <ellipse cx="165" cy="68" rx="3.7" ry="5.2" transform="rotate(-28 165 68)"/>
+      <ellipse cx="174.5" cy="60" rx="3.8" ry="5.5"/>
+      <ellipse cx="185.5" cy="60" rx="3.8" ry="5.5"/>
+      <ellipse cx="195" cy="68" rx="3.7" ry="5.2" transform="rotate(28 195 68)"/>
+      <path d="M180 69C175 69 167 77 168 82C169 89 176 85 180 85S191 89 192 82C193 77 185 69 180 69Z"/>
+    </g>
+  </g>
 </svg>
