@@ -60,13 +60,55 @@ const floatingWhatsApp = document.querySelector(".floating-whatsapp");
 const heroWhatsApp = document.querySelector(".hero .primary");
 const closingWhatsApp = document.querySelector(".contact .primary");
 
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(() => {
-    const passedHero = heroWhatsApp.getBoundingClientRect().bottom <= 0;
-    const beforeClosing = closingWhatsApp.getBoundingClientRect().top >= window.innerHeight;
-    floatingWhatsApp.hidden = !(passedHero && beforeClosing);
-  });
+const demoVideo = document.querySelector("#demostracion video");
+const checkout = document.querySelector("#compra");
 
-  observer.observe(heroWhatsApp);
-  observer.observe(closingWhatsApp);
+// Keep a compact shortcut only where there is space beside the content.
+const protectedAreas = document.querySelectorAll(
+  "main section :is(h2,h3,h4,p,li,dt,dd,summary,button,video,img), .demo-board"
+);
+const textRange = document.createRange();
+let scheduled = false;
+
+function positionShortcut() {
+  scheduled = false;
+  const link = floatingWhatsApp;
+  const box = link.getBoundingClientRect();
+  const eligible = heroWhatsApp.getBoundingClientRect().bottom <= 0 &&
+    closingWhatsApp.getBoundingClientRect().top >= window.innerHeight &&
+    demoVideo.paused && !checkout.open;
+  let available = Infinity;
+  if (eligible) {
+    for (const item of protectedAreas) {
+      const rect = item.getBoundingClientRect();
+      if (!rect.width || rect.bottom < box.top - 6 || rect.top > box.bottom + 6 ||
+          rect.right < box.right - 270) continue;
+      const isText = item.matches("h2,h3,h4,p,li,dt,dd");
+      if (isText) textRange.selectNodeContents(item);
+      for (const line of isText ? textRange.getClientRects() : [rect]) {
+        if (line.bottom >= box.top - 6 && line.top <= box.bottom + 6) {
+          available = Math.min(available, box.right - line.right - 6);
+        }
+      }
+      if (available < 54) break;
+    }
+  }
+  link.classList.toggle("is-visible", eligible && available >= 54);
+  link.classList.toggle("can-expand", eligible && available >= 264);
 }
+
+function refreshShortcut() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(positionShortcut);
+}
+
+floatingWhatsApp.hidden = false;
+window.addEventListener("scroll", refreshShortcut, { passive: true });
+window.addEventListener("resize", refreshShortcut);
+window.addEventListener("pageshow", refreshShortcut);
+document.addEventListener("toggle", refreshShortcut, true);
+for (const event of ["play", "pause", "ended"]) demoVideo.addEventListener(event, refreshShortcut);
+new MutationObserver(refreshShortcut).observe(checkout, { attributes: true, attributeFilter: ["open"] });
+if ("ResizeObserver" in window) new ResizeObserver(refreshShortcut).observe(document.body);
+refreshShortcut();
