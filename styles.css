@@ -241,6 +241,13 @@ h3 { font-size: clamp(18px, 2vw, 25px); font-weight: 700; line-height: 1.19; let
 .aviso-compra { max-width: min(92vw, 460px); padding: 24px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .aviso-compra::backdrop { background: #0009; }
 .aviso-compra p { margin-block: 10px 16px; color: var(--muted); }
+.compra { max-width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; }
+.compra h3 { margin: 0 0 4px; }
+.compra .compra-total { margin-block: 4px 14px; color: var(--ink); }
+.compra .campo { margin-bottom: 10px; }
+.compra .ayuda { margin-block: 6px; }
+.compra .actions { margin-top: 14px; }
+.compra .constancia dl, .compra dl { margin-block: 12px; }
 
 /* --- Pie con la información de la tienda --- */
 .footer { align-items: flex-start; border-top: 1px solid var(--line); }
