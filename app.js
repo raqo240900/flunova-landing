@@ -148,7 +148,7 @@ function setupNavigation(header) {
     link,
     section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);
-  const compact = window.matchMedia("(max-width: 1100px)");
+  const compact = window.matchMedia("(max-width: 1200px)");
   const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
   const setOpen = open => toggle.setAttribute("aria-expanded", String(open));
 
