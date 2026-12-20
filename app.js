@@ -143,32 +143,10 @@ if (demoPlay && !demoVideo.error && demoVideo.paused) {
 }
 
 function setupNavigation(header) {
-  const toggle = header.querySelector(".nav-toggle");
   const sections = Array.from(header.querySelectorAll('a[href^="#"]'), link => ({
     link,
     section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);
-  const compact = window.matchMedia("(max-width: 1200px)");
-  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
-  const setOpen = open => toggle.setAttribute("aria-expanded", String(open));
-
-  toggle.hidden = false;
-  header.classList.add("is-ready");
-  toggle.addEventListener("click", () => setOpen(!isOpen()));
-  document.addEventListener("click", event => {
-    if (!toggle.contains(event.target) && isOpen()) setOpen(false);
-  });
-  document.addEventListener("focusin", event => {
-    if (!header.contains(event.target) && isOpen()) setOpen(false);
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && isOpen()) {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-  compact.addEventListener("change", () => setOpen(false));
-
   let current = null;
   let queued = false;
   function updateSection() {
