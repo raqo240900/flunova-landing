@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0D1222">
-  <meta name="description" content="Flunova atiende consultas, toma pedidos y agenda citas por WhatsApp con el catálogo, las tarifas y los horarios de tu negocio.">
+  <meta name="description" content="Flunova responde consultas, toma pedidos y agenda citas por WhatsApp con los precios y horarios de tu negocio. Pide una demo gratis con tu catálogo.">
   <title>FLUNOVA — Asistente virtual de atención y ventas</title>
   <link rel="canonical" href="https://flunova.pe/">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="FLUNOVA">
   <meta property="og:url" content="https://flunova.pe/">
   <meta property="og:title" content="FLUNOVA — Asistente virtual de atención y ventas">
-  <meta property="og:description" content="Flunova atiende consultas, toma pedidos y agenda citas por WhatsApp con el catálogo, las tarifas y los horarios de tu negocio.">
+  <meta property="og:description" content="Flunova responde consultas, toma pedidos y agenda citas por WhatsApp con los precios y horarios de tu negocio. Pide una demo gratis con tu catálogo.">
   <meta property="og:image" content="https://flunova.pe/assets/flunova-social.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -29,12 +29,12 @@
       "name": "FLUNOVA",
       "url": "https://flunova.pe/",
       "inLanguage": "es-PE",
-      "description": "Flunova atiende consultas, toma pedidos y agenda citas por WhatsApp con el catálogo, las tarifas y los horarios de tu negocio."
+      "description": "Flunova responde consultas, toma pedidos y agenda citas por WhatsApp con los precios y horarios de tu negocio. Pide una demo gratis con tu catálogo."
     }
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/flunova-icon.svg">
   <link rel="stylesheet" href="styles.css?v=fase5-1">
-  <script src="app.js?v=fase5-1" defer></script>
+  <script src="app.js?v=menu-1" defer></script>
   <script src="tienda.js?v=tienda-5" defer></script>
 </head>
 <body class="landing">
@@ -59,6 +59,33 @@
       <a class="button top-cta" href="#contacto">Pedir demo</a>
     </div>
   </header>
+  <script>
+    // Preparar el menú antes de mostrar la portada evita que cambie la altura de la cabecera.
+    (() => {
+      const header = document.querySelector(".landing .top");
+      const toggle = header.querySelector(".nav-toggle");
+      const compact = window.matchMedia("(max-width: 1200px)");
+      const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+      const setOpen = open => toggle.setAttribute("aria-expanded", String(open));
+
+      toggle.addEventListener("click", () => setOpen(!isOpen()));
+      document.addEventListener("click", event => {
+        if (!toggle.contains(event.target) && isOpen()) setOpen(false);
+      });
+      document.addEventListener("focusin", event => {
+        if (!header.contains(event.target) && isOpen()) setOpen(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && isOpen()) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      compact.addEventListener("change", () => setOpen(false));
+      toggle.hidden = false;
+      header.classList.add("is-ready");
+    })();
+  </script>
   <main id="contenido">
     <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
