@@ -47,7 +47,10 @@
 
   function limpiarErrores() {
     form.querySelectorAll(".error-campo").forEach(e => e.remove());
-    form.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
+    form.querySelectorAll("[aria-invalid]").forEach(e => {
+      e.removeAttribute("aria-invalid");
+      e.removeAttribute("aria-describedby");
+    });
     alerta.hidden = true;
   }
 
@@ -56,9 +59,13 @@
     if (!contenedor) return;
     const p = document.createElement("p");
     p.className = "error-campo";
+    p.id = `error-compra-${campo}`;
     p.textContent = texto;
     contenedor.append(p);
-    contenedor.querySelectorAll("input").forEach(e => e.setAttribute("aria-invalid", "true"));
+    contenedor.querySelectorAll("input").forEach(e => {
+      e.setAttribute("aria-invalid", "true");
+      e.setAttribute("aria-describedby", p.id);
+    });
   }
 
   function cargarScript(src) {
@@ -118,6 +125,7 @@
         Object.entries(datos.errores || {}).forEach(([campo, texto]) => marcarError(campo, texto));
         alerta.textContent = datos.mensaje || "No pudimos preparar tu compra. Inténtalo de nuevo.";
         alerta.hidden = false;
+        form.querySelector('[aria-invalid="true"]')?.focus();
       }
     } catch (e) {
       aWhatsapp("No pudimos conectarnos con el servidor de pagos. Inténtalo en unos minutos o escríbenos por WhatsApp.");

@@ -87,7 +87,7 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.02; font-weight: 600; l
 .demo-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; font-weight: 700; }
 .demo-kicker { font: 600 14px/1.5 var(--mono); color: var(--subtle); }
 .example-picker { display: inline-flex; max-width: 100%; flex-wrap: wrap; padding: 3px; gap: 3px; margin-block: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); }
-.example-picker button { min-height: 34px; padding: .25em .85em; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 13px; font-weight: 700; }
+.example-picker button { min-height: 44px; padding: .25em .85em; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 13px; font-weight: 700; }
 .example-picker button:hover { background: var(--tint); }
 .example-picker button:focus-visible { outline-color: var(--accent-text); }
 .example-picker button[aria-pressed="true"] { background: var(--blue); color: white; }
@@ -312,7 +312,7 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.02; font-weight: 600; l
   .hero-note { margin-top: 12px; }
   .chat { min-height: 0; }
   .messages { gap: 6px; padding: 9px; }
-  .messages li { padding: 5px 7px; font-size: 12px; }
+  .messages li { padding: 6px 8px; font-size: 13px; }
   .chat-header { min-height: 43px; padding: 5px 8px; }
   .chat-avatar { flex-basis: 28px; height: 28px; }
   .demo-top { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 14px; }
@@ -500,6 +500,10 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.02; font-weight: 600; l
 .footer-contact a { text-decoration: none; }
 .footer-contact a:hover { text-decoration: underline; }
 
+@media (min-width: 1201px) and (max-width: 1340px) {
+  #menu-principal { gap: 14px; }
+  #menu-principal a { font-size: 14px; }
+}
 @media (max-width: 1200px) {
   .landing { --header-space: 80px; }
   .landing .top-inner { flex-wrap: wrap; gap: 8px; min-height: 64px; }
@@ -565,6 +569,26 @@ h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.02; font-weight: 600; l
   }
 }
 
+/* Mantener accesibles los controles con zoom y en pantallas pequeñas. */
+.landing .compra .campo { grid-template-columns: minmax(0, 1fr); }
+.landing .compra .campo input:not([type=checkbox]):not([aria-invalid]) { border-color: #64769b; }
+.landing .compra .campo input:focus-visible { outline-color: var(--cyan); }
+.landing .compra .campo input[type=checkbox] { flex: none; width: 20px; height: 20px; }
+.landing .compra { max-height: 92dvh; overflow-wrap: anywhere; }
+.landing .compra :focus-visible { scroll-margin-block: 16px; }
+.landing .demo-play { max-width: 94%; padding-inline: 14px; }
+.landing .demo-play svg { flex: none; }
+.landing .pie-legal a { min-height: 36px; }
+@media (max-width: 420px) {
+  .landing .hero .actions { grid-template-columns: minmax(0, 1fr); }
+  .landing .compra { padding: 16px; }
+  .landing .compra .actions .button { width: 100%; }
+  .landing .demo-play { font-size: 14px; }
+}
+@media (max-width: 319px) {
+  .landing .top .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .landing .demo-play { white-space: normal; }
+}
 @media print {
   body { background: #fff; color: #000; }
   .top, .footer, .no-imprimir { display: none !important; }
