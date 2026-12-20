@@ -141,3 +141,60 @@ if (demoPlay && !demoVideo.error && demoVideo.paused) {
   demoPlay.hidden = false;
   demoVideo.controls = false;
 }
+
+function setupNavigation(header) {
+  const toggle = header.querySelector(".nav-toggle");
+  const sections = Array.from(header.querySelectorAll('a[href^="#"]'), link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))
+  })).filter(item => item.section);
+  const compact = window.matchMedia("(max-width: 1100px)");
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const setOpen = open => toggle.setAttribute("aria-expanded", String(open));
+
+  toggle.hidden = false;
+  header.classList.add("is-ready");
+  toggle.addEventListener("click", () => setOpen(!isOpen()));
+  document.addEventListener("click", event => {
+    if (!toggle.contains(event.target) && isOpen()) setOpen(false);
+  });
+  document.addEventListener("focusin", event => {
+    if (!header.contains(event.target) && isOpen()) setOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  compact.addEventListener("change", () => setOpen(false));
+
+  let current = null;
+  let queued = false;
+  function updateSection() {
+    queued = false;
+    const marker = header.getBoundingClientRect().bottom + 32;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const active = atEnd ? sections[sections.length - 1] : sections.find(({ section }) => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= marker && rect.bottom > marker;
+    });
+    if (active === current) return;
+    current?.link.removeAttribute("aria-current");
+    active?.link.setAttribute("aria-current", "location");
+    current = active;
+  }
+  function scheduleSection() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(updateSection);
+  }
+  window.addEventListener("scroll", scheduleSection, { passive: true });
+  window.addEventListener("resize", scheduleSection);
+  window.addEventListener("pageshow", scheduleSection);
+  if ("ResizeObserver" in window) new ResizeObserver(scheduleSection).observe(document.body);
+  scheduleSection();
+}
+
+const landingHeader = document.querySelector(".landing .top");
+if (landingHeader) setupNavigation(landingHeader);

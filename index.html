@@ -8,22 +8,29 @@
   <title>FLUNOVA — Asistente virtual de atención y ventas</title>
   <link rel="canonical" href="https://flunova.pe/">
   <link rel="icon" type="image/svg+xml" href="assets/flunova-icon.svg">
-  <link rel="stylesheet" href="styles.css?v=portada-1">
-  <script src="app.js?v=portada-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=fase3-1">
+  <script src="app.js?v=fase3-1" defer></script>
   <script src="tienda.js?v=tienda-4" defer></script>
 </head>
-<body>
+<body class="landing">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="top">
     <div class="shell top-inner">
       <a class="brand" href="./"><img width="44" height="44" src="assets/flunova-icon.svg" alt=""><span class="brand-name">FLUNOVA</span></a>
-      <nav aria-label="Navegación principal">
-        <a href="#como-funciona">¿Cómo funciona?</a>
+      <button class="nav-toggle" type="button" aria-label="Menú principal" aria-controls="menu-principal" aria-expanded="false" hidden>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+          <path d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <nav id="menu-principal" aria-label="Navegación principal">
         <a href="#negocios">¿Es para tu negocio?</a>
-        <a href="#demostracion">Ver demo</a>
         <a href="#servicios">Servicios y precios</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#demostracion">Ver demo</a>
+        <a href="#funciones">Funciones</a>
       </nav>
-      <a class="button top-cta" href="#contacto">Pedir una demo <span aria-hidden="true">↗</span></a>
+      <a class="button top-cta" href="#contacto">Pedir demo</a>
     </div>
   </header>
   <main id="contenido">
@@ -300,16 +307,68 @@
       </div>
     </section>
 
-    <section class="shell section features" aria-labelledby="features-title">
+    <section class="shell section features" id="funciones" aria-labelledby="features-title">
       <div class="section-head">
         <p class="eyebrow">¿Por qué Flunova?</p>
         <h2 id="features-title">La atención se adapta al día a día de tu negocio</h2>
       </div>
       <dl class="feature-list">
-        <div><dt>Configuración personalizada</dt><dd>El asistente se configura con tus productos, servicios y horarios y automatiza las tareas repetitivas en tu WhatsApp.</dd></div>
-        <div><dt>Seguimiento de pedidos</dt><dd>Consulta el registro de cada pedido, su fecha y el estado en que se encuentra.</dd></div>
-        <div><dt>Agenda, reportes y recordatorios</dt><dd>Consulta tu agenda y recibe recordatorios de citas y tareas pendientes.</dd></div>
-        <div><dt>Cobros con Culqi <span>Opcional</span></dt><dd>Conecta tu cuenta de Culqi para enviar enlaces de pago y validar automáticamente esos pagos.</dd></div>
+        <div>
+          <dt>
+            <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true" fill="url(#icon-ajustes)">
+              <defs>
+                <linearGradient id="icon-ajustes" gradientUnits="userSpaceOnUse" x1="6" y1="3" x2="25" y2="29">
+                  <stop stop-color="#55DBFF"/><stop offset=".5" stop-color="#6488FF"/><stop offset="1" stop-color="#BB79FF"/>
+                </linearGradient>
+              </defs>
+              <path d="M5 9h22M5 23h22" stroke="url(#icon-ajustes)" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="9" r="5"/><circle cx="21" cy="23" r="5"/><g fill="#111B34"><circle cx="12" cy="9" r="2"/><circle cx="21" cy="23" r="2"/></g>
+            </svg>
+            Configuración personalizada
+          </dt>
+          <dd>El asistente se configura con tus productos, servicios y horarios y automatiza las tareas repetitivas en tu WhatsApp.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true" fill="url(#icon-pedidos)">
+              <defs>
+                <linearGradient id="icon-pedidos" gradientUnits="userSpaceOnUse" x1="6" y1="3" x2="25" y2="29">
+                  <stop stop-color="#55DBFF"/><stop offset=".5" stop-color="#6488FF"/><stop offset="1" stop-color="#BB79FF"/>
+                </linearGradient>
+              </defs>
+              <path d="M4 9 16 3l12 6-12 6zM3 11l12 6v13L3 23zM17 17l12-6v12l-12 7z"/><path d="M10 6l12 6v6" stroke="#D6F6FF" stroke-width="2.5" fill="none"/>
+            </svg>
+            Seguimiento de pedidos
+          </dt>
+          <dd>Consulta el registro de cada pedido, su fecha y el estado en que se encuentra.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true" fill="url(#icon-agenda)">
+              <defs>
+                <linearGradient id="icon-agenda" gradientUnits="userSpaceOnUse" x1="6" y1="3" x2="25" y2="29">
+                  <stop stop-color="#55DBFF"/><stop offset=".5" stop-color="#6488FF"/><stop offset="1" stop-color="#BB79FF"/>
+                </linearGradient>
+              </defs>
+              <rect x="3" y="6" width="26" height="23" rx="5"/><path d="M3 13h26M10 20l4 4 8-8" fill="none" stroke="#111B34" stroke-width="2.5"/><path d="M10 4v5M22 4v5" stroke="#D6F6FF" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            Agenda, reportes y recordatorios
+          </dt>
+          <dd>Consulta tu agenda y recibe recordatorios de citas y tareas pendientes.</dd>
+        </div>
+        <div>
+          <dt>
+            <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true" fill="url(#icon-cobros)">
+              <defs>
+                <linearGradient id="icon-cobros" gradientUnits="userSpaceOnUse" x1="6" y1="3" x2="25" y2="29">
+                  <stop stop-color="#55DBFF"/><stop offset=".5" stop-color="#6488FF"/><stop offset="1" stop-color="#BB79FF"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="6" width="28" height="21" rx="4"/><path d="M2 12h28" stroke="#111B34" stroke-width="4"/><rect x="6" y="19" width="8" height="3" rx="1.5" fill="#D6F6FF"/>
+            </svg>
+            Cobros con Culqi <span>Opcional</span>
+          </dt>
+          <dd>Conecta tu cuenta de Culqi para enviar enlaces de pago y validar automáticamente esos pagos.</dd>
+        </div>
       </dl>
     </section>
 
@@ -319,18 +378,26 @@
         <h2 id="contact-title">Pruébalo con tu propio catálogo</h2>
         <p>Pide una demo gratis con los productos o servicios de tu negocio, sin compromiso.</p>
       </div>
-      <a class="button primary" href="https://wa.me/51920435276?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Flunova%20y%20me%20gustar%C3%ADa%20pedir%20una%20demo%20gratis%20para%20mi%20negocio.">Escríbenos por WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="button primary" href="https://wa.me/51920435276?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Flunova%20y%20me%20gustar%C3%ADa%20pedir%20una%20demo%20gratis%20para%20mi%20negocio."><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" d="M12 1a10.9 10.9 0 0 0-9.5 16.3L1 23l5.9-1.5A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.5 16.8l-.4-.2-3.3.9.9-3.3-.3-.4A9 9 0 0 1 12 3Z"/>
+        <path d="M8.4 6.8c-.5 0-1.6 1.2-1.6 2.6 0 2.6 4.2 8 8.4 8 1.3 0 2.6-1.1 2.6-2.5 0-.4-2.7-1.7-3-1.6l-1.3 1.4a8 8 0 0 1-4-3.7l1-1.3c.2-.4-.9-2.9-1.1-2.9Z"/>
+      </svg> Escríbenos por WhatsApp</a>
     </section>
   </main>
-  <footer class="shell footer">
+  <footer class="shell footer site-footer">
     <div class="pie-empresa">
-      <strong>FLUNOVA</strong>
+      <strong class="footer-logo"><img src="assets/flunova-icon.svg" alt="" width="32" height="32">FLUNOVA</strong>
       <p>RUC 10748575877</p>
       <p>Calle Roma 287, San Isidro, Lima, Perú</p>
-      <p><a href="mailto:rquiroz@flunova.pe">rquiroz@flunova.pe</a> · WhatsApp <a href="https://wa.me/51920435276">+51 920 435 276</a></p>
       <p class="pie-nota">No es un producto oficial de WhatsApp ni de Meta.</p>
     </div>
+    <div class="footer-contact">
+      <strong>Contacto</strong>
+      <p><a href="mailto:rquiroz@flunova.pe">rquiroz@flunova.pe</a></p>
+      <p>WhatsApp <a href="https://wa.me/51920435276">+51 920 435 276</a></p>
+    </div>
     <nav class="pie-legal" aria-label="Información legal">
+      <strong>Información legal</strong>
       <a href="terminos.html">Términos y condiciones</a>
       <a href="cambios-y-devoluciones.html">Política de cambios y devoluciones</a>
       <a href="https://app.flunova.pe/politica-privacidad">Política de privacidad</a>
